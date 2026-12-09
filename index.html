@@ -145,7 +145,7 @@
     }
 
     .brand-mark { width: 46px; height: 46px; border-radius: 16px; }
-    .hero-logo { width: 130px; height: 130px; margin: 0 auto 28px; border-radius: 34px; }
+    .hero-logo { width: 130px; height: 130px; margin: 0 auto 10px; border-radius: 34px; }
 
     .brand-mark:hover,
     .hero-logo:hover {
@@ -398,8 +398,7 @@
       margin: 0 auto 22px;
       position: relative;
     }
-
-    .searchbar input {
+        .searchbar input {
       width: 100%;
       height: 66px;
       border-radius: 999px;
@@ -800,6 +799,8 @@
       border-radius: 22px;
       background: rgba(10,27,24,0.72);
       border: 1px solid rgba(70,199,160,0.1);
+      background: rgba(10,27,24,0.72);
+      border: 1px solid rgba(70,199,160,0.1);
     }
 
     .admin-stat strong {
@@ -1140,12 +1141,12 @@
       0% { opacity: 0; transform: translateY(18px) scale(.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    
+
     /* PAGE TRANSITION */
 body {
   transition: opacity .35s ease, transform .35s ease;
 }
-    
+
 .hero-logo {
   display: flex;
   align-items: center;
@@ -1198,7 +1199,7 @@ body {
 
        @keyframes pageEnter {
       0% { opacity: 0; transform: translateY(12px) scale(.99); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+               100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes heroFloat {
@@ -1210,7 +1211,60 @@ body {
       to { transform: rotate(360deg); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
+    @media (max-width:640px) {
+    .brand-mark .santa-hat { width: 54px; height: 44px; top: -17px; right: -13px; }
+    .hero-logo .santa-hat { width: 84px; height: 68px; top: -26px; right: -20px; }
+  }
+
+  /* Sparkling cursor trail (desktop pointers only). */
+  .cursor-spark {
+    position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none;
+    color: #f5df9d; font-size: 15px; line-height: 1;
+    text-shadow: 0 0 7px rgba(255,238,184,.9), 0 0 16px rgba(61,211,151,.65);
+    animation: cursorSparkle .72s ease-out forwards; will-change: transform, opacity;
+  }
+  @keyframes cursorSparkle {
+    0% { opacity: 1; transform: translate(-50%,-50%) scale(.55) rotate(0deg); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--drift-x)),calc(-50% - 25px)) scale(1.45) rotate(65deg); }
+  }
+
+  /* Lightweight festive intro loader: CSS-only snow, tree glow and progress shimmer. */
+  #vertexLoader {
+    position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, rgba(20,112,77,.27), transparent 38%),
+                radial-gradient(ellipse at 50% 100%, rgba(13,43,76,.42), transparent 55%), #020b19;
+    opacity: 1; visibility: visible; transition: opacity .55s ease, visibility .55s ease;
+  }
+  #vertexLoader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loader-content { position: relative; z-index: 2; display: grid; justify-items: center; gap: 13px; padding: 30px 26px; text-align: center; }
+  .loader-tree-wrap { position: relative; display: grid; place-items: center; width: 116px; height: 112px; margin-bottom: 2px; }
+  .loader-tree-wrap::before { content: ""; position: absolute; width: 104px; height: 104px; border-radius: 50%; background: rgba(54,210,143,.14); filter: blur(19px); animation: treeHalo 2.6s ease-in-out infinite; }
+  .loader-tree { position: relative; font-size: 66px; line-height: 1; filter: drop-shadow(0 0 12px rgba(65,210,145,.48)); animation: treeBob 2.4s ease-in-out infinite; }
+  .loader-star { position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: #ffe6a1; font-size: 20px; text-shadow: 0 0 12px rgba(255,218,125,.9); animation: loaderTwinkle 1.8s ease-in-out infinite; }
+  .loader-bauble { position: absolute; z-index: 3; width: 8px; height: 8px; border-radius: 50%; background: #f3d47c; box-shadow: 0 0 10px currentColor; }
+  .loader-bauble.one { top: 48px; left: 36px; color: #f3d47c; }
+  .loader-bauble.two { top: 68px; right: 31px; color: #f06a75; background: #f06a75; }
+  .loader-bauble.three { top: 84px; left: 52px; color: #69e5b0; background: #69e5b0; }
+  .loader-title { color: #f6e8c4; font-size: .9rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 0 18px rgba(232,199,121,.22); }
+  .loader-subtitle { color: #a8d9c4; font-size: .8rem; }
+  .loader-track { width: min(230px, 62vw); height: 6px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.12); box-shadow: 0 0 18px rgba(65,210,145,.12); }
+  .loader-track::after { content: ""; display: block; width: 42%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#16845d,#65e6ae,#e8c779); animation: loaderSweep 1.35s ease-in-out infinite; }
+  .loader-snow { position: absolute; inset: -12% 0 0; pointer-events: none; overflow: hidden; }
+  .loader-snow i { position: absolute; top: -18px; color: rgba(232,248,255,.78); font-style: normal; font-size: 12px; text-shadow: 0 0 8px rgba(207,239,255,.45); animation: loaderSnowfall linear infinite; }
+  .loader-snow i:nth-child(1) { left: 12%; animation-duration: 5.8s; }
+  .loader-snow i:nth-child(2) { left: 27%; animation-duration: 7.2s; animation-delay: -3s; font-size: 9px; }
+  .loader-snow i:nth-child(3) { left: 43%; animation-duration: 6.4s; animation-delay: -1.8s; }
+  .loader-snow i:nth-child(4) { left: 61%; animation-duration: 7.8s; animation-delay: -4s; font-size: 10px; }
+  .loader-snow i:nth-child(5) { left: 78%; animation-duration: 6.1s; animation-delay: -2.4s; }
+  .loader-snow i:nth-child(6) { left: 91%; animation-duration: 8s; animation-delay: -5s; font-size: 9px; }
+  @keyframes loaderSnowfall { to { transform: translate3d(22px,110vh,0) rotate(220deg); opacity: .12; } }
+  @keyframes treeHalo { 0%,100% { opacity: .65; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } }
+  @keyframes loaderTwinkle { 0%,100% { opacity: .65; transform: translateX(-50%) scale(.85); } 50% { opacity: 1; transform: translateX(-50%) scale(1.2); } }
+  @keyframes treeBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+  @keyframes loaderSweep { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+
+  @media (prefers-reduced-motion: reduce) {
       .logo-svg,
       -subtitle,
       .spinner,
@@ -1277,7 +1331,7 @@ body {
   position: relative;
   width: 130px;
   height: 130px;
-  margin: 0 auto 28px;
+  margin: 0 auto 10px;
 }
 
 .hero-logo .logo-svg {
@@ -1368,8 +1422,243 @@ body {
   75% { transform: translateX(-2px); }
 }
   </style>
+<style>
+
+  /* ===== VERTEX SCRIPTS: CHRISTMAS EDITION ===== */
+  :root {
+    --primary: #36c58f;
+    --primary-2: #16845d;
+    --primary-3: #a8f2d2;
+    --holiday-red: #d94b5b;
+    --holiday-gold: #e8c779;
+  }
+  body {
+    background:
+      radial-gradient(circle at 12% 12%, rgba(28,145,99,.18), transparent 24%),
+      radial-gradient(circle at 88% 68%, rgba(191,49,69,.11), transparent 26%),
+      radial-gradient(circle at 50% 100%, rgba(220,184,103,.07), transparent 32%),
+      linear-gradient(118deg, #020717 0%, #061b2b 48%, #071323 100%);
+  }
+  .navbar {
+    border-color: rgba(232,199,121,.22);
+    box-shadow: 0 8px 34px rgba(0,0,0,.22), 0 0 24px rgba(37,159,111,.07);
+  }
+  .brand em, .hero-title .accent { color: #a8f2d2; }
+  .eyebrow {
+    border-color: rgba(232,199,121,.22);
+    background: linear-gradient(90deg, rgba(25,126,83,.18), rgba(185,54,71,.12));
+  }
+  .hero-card {
+    border-color: rgba(232,199,121,.18);
+    background:
+      radial-gradient(circle at 85% 12%, rgba(190,55,72,.10), transparent 28%),
+      linear-gradient(180deg, rgba(6,14,42,.94), rgba(5,12,34,.96));
+  }
+  .hero-cta, .btn:not(.secondary), .searchbar button {
+    background: linear-gradient(100deg, #16845d, #36c58f 62%, #b08a45);
+    box-shadow: 0 14px 32px rgba(22,132,93,.2);
+  }
+  .btn.secondary, .tag-filter, .stat, .trust-chip, .script-meta span {
+    border-color: rgba(232,199,121,.13);
+  }
+  .card {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(185,54,71,.055), transparent 32%),
+      linear-gradient(180deg, rgba(6,14,42,.94), rgba(5,12,34,.96));
+  }
+  .card:hover {
+    border-color: rgba(232,199,121,.34);
+    box-shadow: 0 30px 80px rgba(0,0,0,.48), 0 0 30px rgba(34,165,113,.10);
+  }
+  .pill, .badge, .micro-badge {
+    border-color: rgba(232,199,121,.18);
+  }
+  /* Santa hats sit over both Vertex logo marks. */
+  .brand-mark, .hero-logo { overflow: visible; position: relative; }
+  .brand-mark .santa-hat, .hero-logo .santa-hat {
+    position: absolute; z-index: 6; pointer-events: none;
+    width: 62px; height: 50px; top: -19px; right: -15px;
+    transform: rotate(13deg); filter: drop-shadow(0 4px 7px rgba(0,0,0,.42));
+  }
+  .hero-logo .santa-hat { width: 94px; height: 76px; top: -29px; right: -23px; }
+  .holiday-banner {
+    width: fit-content;
+    max-width: 100%;
+    margin: 12px auto 20px;
+    padding: 10px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid rgba(232,199,121,.24);
+    border-radius: 999px;
+    color: #f4e5bd;
+    background: linear-gradient(90deg, rgba(20,105,73,.30), rgba(130,37,52,.25));
+    box-shadow: 0 0 18px rgba(232,199,121,.16), 0 0 38px rgba(54,197,143,.13), inset 0 0 18px rgba(255,255,255,.04);
+    text-shadow: 0 0 8px rgba(244,229,189,.38), 0 0 18px rgba(232,199,121,.20);
+    animation: christmasBannerGlow 3s ease-in-out infinite alternate;
+    font-size: .86rem;
+    font-weight: 800;
+    letter-spacing: .025em;
+  }
+  .holiday-banner .star { color: var(--holiday-gold); animation: holidayTwinkle 2.4s ease-in-out infinite; }
+  @keyframes christmasBannerGlow {
+    from { box-shadow: 0 0 14px rgba(232,199,121,.12), 0 0 28px rgba(54,197,143,.09), inset 0 0 16px rgba(255,255,255,.025); }
+    to { box-shadow: 0 0 24px rgba(232,199,121,.25), 0 0 48px rgba(54,197,143,.18), inset 0 0 20px rgba(255,255,255,.05); }
+  }
+  .holiday-lights {
+    position: fixed;
+    z-index: 31;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    pointer-events: none;
+    opacity: .9;
+    background:
+      radial-gradient(circle at 4% 10px, #e85a62 0 3px, transparent 4px),
+      radial-gradient(circle at 13% 10px, #e8c779 0 3px, transparent 4px),
+      radial-gradient(circle at 22% 10px, #4ed59a 0 3px, transparent 4px),
+      radial-gradient(circle at 31% 10px, #e85a62 0 3px, transparent 4px),
+      radial-gradient(circle at 40% 10px, #e8c779 0 3px, transparent 4px),
+      radial-gradient(circle at 49% 10px, #4ed59a 0 3px, transparent 4px),
+      radial-gradient(circle at 58% 10px, #e85a62 0 3px, transparent 4px),
+      radial-gradient(circle at 67% 10px, #e8c779 0 3px, transparent 4px),
+      radial-gradient(circle at 76% 10px, #4ed59a 0 3px, transparent 4px),
+      radial-gradient(circle at 85% 10px, #e85a62 0 3px, transparent 4px),
+      radial-gradient(circle at 94% 10px, #e8c779 0 3px, transparent 4px);
+    filter: drop-shadow(0 0 5px rgba(232,199,121,.5));
+    animation: lightsGlow 3s ease-in-out infinite alternate;
+  }
+  #vertexSnow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+  }
+  #christmasToggle {
+    position: fixed;
+    right: 18px;
+    bottom: 82px;
+    z-index: 58;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 1px solid rgba(232,199,121,.3);
+    border-radius: 999px;
+    color: #f7e9c8;
+    background: rgba(5,18,29,.88);
+    box-shadow: 0 8px 28px rgba(0,0,0,.3), 0 0 20px rgba(37,159,111,.1);
+    backdrop-filter: blur(12px);
+    font: 700 .82rem Inter, sans-serif;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  #christmasToggle:hover { transform: translateY(-2px); border-color: rgba(232,199,121,.6); }
+  #christmasToggle[aria-pressed="false"] { opacity: .72; }
+  @keyframes holidayTwinkle { 0%,100% { opacity:.65; transform:scale(.92) } 50% { opacity:1; transform:scale(1.12) } }
+  @keyframes lightsGlow { from { opacity:.58 } to { opacity:1 } }
+  @media (max-width:640px) {
+    #christmasToggle { right: 12px; bottom: 78px; padding: 10px 12px; }
+    .holiday-banner { font-size: .76rem; border-radius: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-banner, .holiday-banner .star, .holiday-lights, .loader-tree, .loader-star, .loader-tree-wrap::before, .loader-snow i, .loader-track::after { animation: none; }
+    .cursor-spark { display: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* A subtle settled-snow edge at the bottom of the viewport. */
+  .screen-snowbank {
+    position: fixed;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 62px;
+    overflow: hidden;
+    pointer-events: none;
+    color: rgba(244, 250, 255, .95);
+    text-shadow: 0 0 9px rgba(207, 235, 255, .8);
+  }
+  .screen-snowbank::before {
+    content: "";
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: -27px;
+    height: 57px;
+    border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+    background:
+      radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.96) 0 12%, transparent 43%),
+      radial-gradient(ellipse at 38% 30%, rgba(237,247,255,.96) 0 15%, transparent 48%),
+      radial-gradient(ellipse at 72% 16%, rgba(255,255,255,.98) 0 13%, transparent 45%),
+      linear-gradient(180deg, rgba(230,243,253,.82), rgba(187,216,237,.72));
+    filter: drop-shadow(0 -4px 12px rgba(202,231,255,.18));
+  }
+    .screen-snowbank::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 17px;
+    height: 13px;
+    opacity: .82;
+    background:
+      radial-gradient(circle at 8% 70%, #f7fcff 0 2px, transparent 3px),
+      radial-gradient(circle at 24% 38%, #f7fcff 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 51% 72%, #f7fcff 0 2px, transparent 3px),
+      radial-gradient(circle at 76% 35%, #f7fcff 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 92% 70%, #f7fcff 0 2px, transparent 3px);
+  }
+  .screen-snowbank span {
+    position: absolute;
+    top: -14px;
+    font-size: var(--screen-flake-size, 12px);
+    opacity: .85;
+    animation: screenSnowFall var(--screen-flake-speed, 5.8s) linear infinite;
+    animation-delay: var(--screen-flake-delay, 0s);
+  }
+  .screen-snowbank span:nth-child(1) { left: 9%; --screen-flake-size: 11px; --screen-flake-speed: 6.2s; --screen-flake-delay: -2s; }
+  .screen-snowbank span:nth-child(2) { left: 23%; --screen-flake-size: 8px; --screen-flake-speed: 5.4s; --screen-flake-delay: -4s; }
+  .screen-snowbank span:nth-child(3) { left: 39%; --screen-flake-size: 13px; --screen-flake-speed: 6.8s; --screen-flake-delay: -1s; }
+  .screen-snowbank span:nth-child(4) { left: 56%; --screen-flake-size: 9px; --screen-flake-speed: 5.7s; --screen-flake-delay: -3s; }
+  .screen-snowbank span:nth-child(5) { left: 73%; --screen-flake-size: 12px; --screen-flake-speed: 6.5s; --screen-flake-delay: -5s; }
+  .screen-snowbank span:nth-child(6) { left: 89%; --screen-flake-size: 9px; --screen-flake-speed: 5.9s; --screen-flake-delay: -2.5s; }
+  @keyframes screenSnowFall {
+    0% { transform: translate3d(0, -5px, 0) rotate(0deg); opacity: 0; }
+    18% { opacity: .9; }
+    100% { transform: translate3d(13px, 68px, 0) rotate(150deg); opacity: 0; }
+  }
+  .snow-disabled .screen-snowbank { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .screen-snowbank span { animation: none; }
+  }
+
+</style>
 </head>
 <body>
+  <div id="vertexLoader" role="status" aria-live="polite">
+    <div class="loader-snow" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i><i>✧</i><i>❄</i><i>✦</i></div>
+    <div class="loader-content">
+      <div class="loader-tree-wrap" aria-hidden="true">
+        <span class="loader-star">✦</span>
+        <div class="loader-tree">🎄</div>
+        <span class="loader-bauble one"></span><span class="loader-bauble two"></span><span class="loader-bauble three"></span>
+      </div>
+      <div class="loader-title">Vertex Christmas</div>
+      <div class="loader-subtitle">Wrapping up your winter experience...</div>
+      <div class="loader-track" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="holiday-lights" aria-hidden="true"></div>
+  <div class="winter-aurora" aria-hidden="true"></div>
+  <canvas id="vertexSnow" aria-hidden="true"></canvas>
+  <div class="screen-snowbank" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span></div>
+  <button id="christmasToggle" type="button" aria-pressed="true" aria-label="Toggle Christmas snowfall">❄️ Snow: On</button>
   <div class="topbar wrap">
     <nav class="navbar glass">
       <a href="#home" class="brand">
@@ -1391,6 +1680,12 @@ body {
               <path d="M20 22h28l16 30 16-30h28L64 108 20 22Z" fill="url(#vertexBossNav)"/>
             </g>
             <path d="M42 22h20l2 6-8 16-10-16-4-6Z" fill="#0b1715" opacity=".78"/>
+          </svg>
+          <svg class="santa-hat" viewBox="0 0 80 64" aria-hidden="true">
+            <defs><linearGradient id="hatRedNav" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff777c"/><stop offset="1" stop-color="#b91f37"/></linearGradient></defs>
+            <path d="M9 44C18 23 38 7 61 8c-5 12-1 23 10 30-20-4-41-1-62 6Z" fill="url(#hatRedNav)" stroke="#8e1d31" stroke-width="2"/>
+            <path d="M7 43c19-8 43-12 65-5l-2 10c-22-5-44-2-62 6Z" fill="#fff8e9" stroke="#d8dce4" stroke-width="2"/>
+            <circle cx="62" cy="8" r="8" fill="#fff" stroke="#d8dce4" stroke-width="2"/>
           </svg>
         </div>
         <span>VERTEX <em>SCRIPTS</em></span>
@@ -1432,12 +1727,17 @@ body {
           </g>
           <path d="M42 22h20l2 6-8 16-10-16-4-6Z" fill="#0b1715" opacity=".78"/>
         </svg>
+        <svg class="santa-hat" viewBox="0 0 80 64" aria-hidden="true">
+          <defs><linearGradient id="hatRedHero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff777c"/><stop offset="1" stop-color="#b91f37"/></linearGradient></defs>
+          <path d="M9 44C18 23 38 7 61 8c-5 12-1 23 10 30-20-4-41-1-62 6Z" fill="url(#hatRedHero)" stroke="#8e1d31" stroke-width="2"/>
+          <path d="M7 43c19-8 43-12 65-5l-2 10c-22-5-44-2-62 6Z" fill="#fff8e9" stroke="#d8dce4" stroke-width="2"/>
+          <circle cx="62" cy="8" r="8" fill="#fff" stroke="#d8dce4" stroke-width="2"/>
+        </svg>
       </div>
 
-      <div class="eyebrow"><span class="dot"></span> Fast • Reliable • Premium Script Hub</div>
       <h1 class="hero-title">VERTEX <span class="accent">SCRIPTS</span></h1>
-      <p class="hero-subtitle">Working &amp; Tested Scripts 🌟</p>
-    
+      <div class="holiday-banner"><span class="star" aria-hidden="true">✦</span><span>THE VERTEX CHRISTMAS UPDATE</span><span aria-hidden="true">🎄</span><span class="star" aria-hidden="true">✦</span></div>
+
 
 <style>
 .ticker-bar {
@@ -1515,6 +1815,135 @@ body {
     pointer-events: auto;
   }
 }
+
+
+  /* Subtle seasonal polish: premium cards, a slow aurora, footer detail and live-feed styling. */
+  .winter-aurora {
+    position: fixed;
+    inset: -24%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .16;
+    background:
+      radial-gradient(ellipse at 22% 34%, rgba(39, 190, 129, .34), transparent 34%),
+      radial-gradient(ellipse at 72% 28%, rgba(30, 135, 111, .28), transparent 32%),
+      radial-gradient(ellipse at 58% 78%, rgba(185, 55, 76, .13), transparent 30%);
+    filter: blur(48px);
+    transform: translate3d(0,0,0);
+    animation: winterAuroraDrift 32s ease-in-out infinite alternate;
+    contain: strict;
+  }
+  @keyframes winterAuroraDrift {
+    0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+    50% { transform: translate3d(1.5%, 1%, 0) scale(1.035); }
+    100% { transform: translate3d(-.5%, 1.5%, 0) scale(1.015); }
+  }
+
+  /* Softer card lift and a restrained evergreen/gold edge on hover. */
+  .card {
+    transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(232, 199, 121, .30);
+    box-shadow:
+      0 22px 58px rgba(0,0,0,.40),
+      0 0 0 1px rgba(232,199,121,.035) inset,
+      0 0 26px rgba(36,164,112,.09);
+    filter: none;
+  }
+  .spotlight:hover::before { opacity: .72; }
+
+  .footer-festive {
+    margin-top: 5px;
+    color: #d9c58e;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-shadow: 0 0 12px rgba(232,199,121,.22);
+  }
+  .footer-brand {
+    border-color: rgba(232,199,121,.15);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(34,153,103,.10), transparent 62%),
+      linear-gradient(180deg, rgba(6,14,42,.92), rgba(5,12,34,.94));
+  }
+
+  /* A soft settled-snow edge and a few drifting flakes at the very bottom of the site. */
+  footer.wrap {
+    position: relative;
+    isolation: isolate;
+  }
+  .footer-snowfall {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 76px;
+    overflow: hidden;
+    pointer-events: none;
+    color: rgba(232, 246, 255, .9);
+    text-shadow: 0 0 9px rgba(206, 235, 255, .65);
+  }
+  .footer-snowfall::before {
+    content: "";
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    bottom: -23px;
+    height: 48px;
+    border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+    background: linear-gradient(180deg, rgba(232,246,255,.88), rgba(194,220,239,.52));
+    filter: drop-shadow(0 -3px 10px rgba(202,231,255,.18));
+  }
+  .footer-snowfall span {
+    position: absolute;
+    top: -18px;
+    font-size: var(--flake-size, 13px);
+    opacity: var(--flake-opacity, .8);
+    animation: footerFlakeDrift var(--flake-speed, 7s) linear infinite;
+    animation-delay: var(--flake-delay, 0s);
+  }
+  .footer-snowfall span:nth-child(1) { left: 7%; --flake-size: 13px; --flake-speed: 7.4s; --flake-delay: -3s; }
+  .footer-snowfall span:nth-child(2) { left: 19%; --flake-size: 9px; --flake-speed: 8.6s; --flake-delay: -6s; }
+  .footer-snowfall span:nth-child(3) { left: 34%; --flake-size: 15px; --flake-speed: 7.8s; --flake-delay: -1s; }
+  .footer-snowfall span:nth-child(4) { left: 49%; --flake-size: 10px; --flake-speed: 9s; --flake-delay: -5s; }
+  .footer-snowfall span:nth-child(5) { left: 64%; --flake-size: 14px; --flake-speed: 7.1s; --flake-delay: -2s; }
+  .footer-snowfall span:nth-child(6) { left: 79%; --flake-size: 9px; --flake-speed: 8.3s; --flake-delay: -7s; }
+  .footer-snowfall span:nth-child(7) { left: 92%; --flake-size: 12px; --flake-speed: 7.6s; --flake-delay: -4s; }
+  @keyframes footerFlakeDrift {
+    0% { transform: translate3d(0, -8px, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: .85; }
+    82% { opacity: .75; }
+    100% { transform: translate3d(17px, 78px, 0) rotate(150deg); opacity: 0; }
+  }
+  .snow-disabled .footer-snowfall { display: none; }
+
+  /* Keep the existing automated viewer/copy notifications; only dress their appearance. */
+  .live-feed-item {
+    position: relative;
+    padding-left: 42px;
+    border-color: rgba(232,199,121,.25);
+    background: linear-gradient(115deg, rgba(7,31,28,.97), rgba(8,20,35,.97));
+    box-shadow: 0 12px 34px rgba(0,0,0,.34), 0 0 20px rgba(34,165,113,.10);
+  }
+  .live-feed-item::before {
+    content: "🎄";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.05rem;
+    filter: drop-shadow(0 0 7px rgba(232,199,121,.25));
+  }
+  .live-feed-item.show { border-color: rgba(232,199,121,.38); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .winter-aurora { animation: none; }
+    .card { transition: none; }
+  }
+
 </style>
 
 <div class="ticker-bar">
@@ -1524,13 +1953,15 @@ body {
     <span class="pulse">🔥 Blade Ball Trending</span>
     <span>🤩 PS99 Just Released</span>
     <span class="pulse">⚡ Steal A Brainrot Active</span>
+    <span>🐉 Blox Fruits Added</span>
 
     <!-- duplicate for smooth loop -->
     <span>🛠️ MM2 Script Fixed</span>
     <span>⭐ Adopt Me Script Updated</span>
     <span class="pulse">🔥 Blade Ball Trending</span>
-    <span>🚧 PS99 In Development</span>
+    <span>🤩 PS99 Just Released</span>
     <span class="pulse">⚡ Steal A Brainrot Active</span>
+    <span>🐉 Blox Fruits Added</span>
   </div>
 </div>
       <div class="hero-actions">
@@ -1541,12 +1972,6 @@ body {
       <div class="searchbar">
         <input id="searchInput" type="text" placeholder="Search latest scripts..." />
         <button aria-label="Search">⌕</button>
-      </div>
-
-      <div class="filter-row">
-        <button class="tag-filter active" data-filter="all">All</button>
-        <button class="tag-filter" data-filter="script">Scripts</button>
-        <button class="tag-filter" data-filter="executor">Executors</button>
       </div>
 
       <div class="stats-row">
@@ -1573,8 +1998,6 @@ body {
         <img id="featuredImage" src="images/bladeball.png" alt="Featured Script">
       </div>
 <span class="pill" id="featuredBadge">🔥 #1 THIS HOUR</span>
-    </div>
-
     <div class="status"><span class="dot"></span> Trending Now</div>
     <h3 id="featuredTitle">Loading...</h3>
 
@@ -1961,9 +2384,11 @@ data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/rysscripts
   </div>
 
   <footer class="wrap reveal" style="padding-bottom:44px;">
+    <div class="footer-snowfall" aria-hidden="true"><span>❄</span><span>✧</span><span>❄</span><span>✦</span><span>❄</span><span>✧</span><span>❄</span></div>
     <div class="glass footer-brand">
       <strong>Made by xyz 👑</strong>
       <div>Trusted &amp; Verified Scripts</div>
+      <div class="footer-festive" aria-label="Season’s greetings">✦ &nbsp; Season’s greetings from Vertex &nbsp; ✦</div>
       <small>© 2026 Vertex Hub</small>
     </div>
   </footer>
@@ -1971,8 +2396,7 @@ data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/rysscripts
   <div class="live-feed">
     <div class="live-feed-item" id="liveFeedItem">🔥 @Masonhub copied MM2 Script</div>
   </div>
-
-  <div class="toast" id="toast">
+    <div class="toast" id="toast">
     <div class="toast-badge">✨</div>
     <div><strong id="toastTitle">Notice</strong><br><span id="toastText">Done.</span></div>
   </div>
@@ -2011,7 +2435,7 @@ data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/rysscripts
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  
+
   <script>
     const body = document.body;
     const navLinks = document.getElementById('navLinks');
@@ -2068,7 +2492,7 @@ data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/rysscripts
     let supabaseClient = null;
 
     const SUPABASE_URL = 'https://nveekossobmdrejhwrdj.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im52ZWVrb3Nzb2JtZHJlamh3cmRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NDI4NzMsImV4cCI6MjA5MDIxODg3M30.KKGImnQ5WtBrjbDUkIX9OQE9tYhFaJOSxXSStUKw_sg';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6Im52ZWVrb3Nzb2JtZHJlamh3cmRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NDI4NzMsImV4cCI6MjA5MDIxODg3M30.KKGImnQ5WtBrjbDUkIX9OQE9tYhFaJOSxXSStUKw_sg';
 
     const SESSION_KEY = 'vertex_session_id';
     const ADMIN_PIN = '170809';
@@ -2150,7 +2574,7 @@ data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/rysscripts
           });
 
         const topEntry = Object.entries(scriptCounts).sort((a, b) => b[1] - a[1])[0];
-        
+
         updateFeaturedFromCounts(scriptCounts);
 
         statVisitors.textContent = String(totalVisitors);
@@ -2242,7 +2666,7 @@ const script = SCRIPT_DATA[topName];
 if (badge) {
   badge.textContent = '🔥 #1 THIS HOUR';
 }
-  
+
   document.getElementById('featuredTitle').textContent = topName;
   document.getElementById('featuredImage').src = script.image;
 document.getElementById('featuredCopies').textContent = `📈 ${featuredScore} popularity score`;
@@ -2309,11 +2733,11 @@ showToast("Copied — Inject in game 🚀", "Success", "📋");
       if (heroVisitorCount) {
         const deltaClass = change >= 0 ? 'delta-up' : 'delta-down';
         const deltaArrow = change >= 0 ? '▲' : '▼';
-heroVisitorCount.innerHTML = `${fakeVisitors}+ <span class="delta-indicator ${deltaClass}">${deltaArrow} ${Math.abs(change)}</span>`;
+        heroVisitorCount.innerHTML = `${fakeVisitors} <span class="delta-indicator ${deltaClass}">${deltaArrow} ${Math.abs(change)}</span>`;
       }
     }
 
-       function closeModalFn() {
+    function closeModalFn() {
       modal.style.opacity = '0';
 
       setTimeout(() => {
@@ -2371,8 +2795,7 @@ heroVisitorCount.innerHTML = `${fakeVisitors}+ <span class="delta-indicator ${de
     });
 
     searchInput.addEventListener('input', applyFilters);
-
-    searchInput.addEventListener('keydown', event => {
+        searchInput.addEventListener('keydown', event => {
       if (event.key === 'Enter') {
         event.preventDefault();
         applyFilters();
@@ -2524,9 +2947,9 @@ if (detail.startsWith("loadstring")) {
         const tick = () => {
           value += step;
           if (value >= target) {
-            el.textContent = target + (target === 98 ? '%' : '+');
+            el.textContent = target + (target === 98 ? '%' : (target === 245 ? '' : '+'));
           } else {
-            el.textContent = value + (target === 98 ? '%' : '+');
+            el.textContent = value + (target === 98 ? '%' : (target === 245 ? '' : '+'));
             requestAnimationFrame(tick);
           }
         };
@@ -2660,7 +3083,7 @@ if (detail.startsWith("loadstring")) {
       adminGrid.style.display = 'grid';
       adminBreakdownWrap.style.display = 'block';
       showToast('Admin login successful 👑');
-      
+
       await refreshAuthState();
     });
 
@@ -2771,8 +3194,7 @@ function premiumLocked(button) {
 function updateAdoptMeScore() {
   const scoreBox = document.getElementById('featuredCopies');
   if (!scoreBox) return;
-
-  scoreBox.textContent = `📈 ${adoptMeScore} popularity score`;
+    scoreBox.textContent = `📈 ${adoptMeScore} popularity score`;
 }
 
 updateAdoptMeScore();
@@ -2782,7 +3204,7 @@ setInterval(() => {
   localStorage.setItem('adoptMeScore', adoptMeScore);
   updateAdoptMeScore();
 }, 60000);
-    
+
 const ps99ReleaseTime = new Date("2026-05-01T14:00:00").getTime();
 
 function updatePS99Time() {
@@ -2807,5 +3229,117 @@ function updatePS99Time() {
 setInterval(updatePS99Time, 30000);
 updatePS99Time();
   </script>
+
+<script>
+/* Lightweight, responsive snowfall. The toggle only controls seasonal effects. */
+(() => {
+  const canvas = document.getElementById('vertexSnow');
+  const toggle = document.getElementById('christmasToggle');
+  if (!canvas || !toggle) return;
+
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let flakes = [];
+  let active = !reduceMotion;
+  let width = 0, height = 0, frame = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(105, Math.max(28, Math.round(width / 13)));
+    flakes = Array.from({length: count}, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.1 + .7,
+      speed: Math.random() * .75 + .35,
+      drift: (Math.random() - .5) * .42,
+      alpha: Math.random() * .48 + .22
+    }));
+  }
+  function draw() {
+    if (!active || document.hidden) { frame = 0; return; }
+    ctx.clearRect(0, 0, width, height);
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.x += f.drift + Math.sin((f.y + f.x) * .008) * .18;
+      if (f.y > height + 5) { f.y = -6; f.x = Math.random() * width; }
+      if (f.x > width + 5) f.x = -5;
+      if (f.x < -5) f.x = width + 5;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(235,248,255,${f.alpha})`;
+      ctx.shadowBlur = 7;
+      ctx.shadowColor = 'rgba(210,239,255,.45)';
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    frame = requestAnimationFrame(draw);
+  }
+  function setActive(on) {
+    active = on;
+    document.body.classList.toggle('snow-disabled', !on);
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? '❄️ Snow: On' : '❄️ Snow: Off';
+    canvas.style.display = on ? 'block' : 'none';
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (on && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+  toggle.addEventListener('click', () => setActive(!active));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+    else if (!document.hidden && active && !frame) frame = requestAnimationFrame(draw);
+  });
+  window.addEventListener('resize', resize, {passive:true});
+  resize();
+  setActive(active);
+})();
+</script>
+
+<script>
+/* Festive cursor trail: lightweight sparkles, enabled for mouse/trackpad only. */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  const glyphs = ['✦', '❄', '✧', '✨'];
+  let last = 0;
+  document.addEventListener('pointermove', (event) => {
+    const now = performance.now();
+    if (now - last < 24) return;
+    last = now;
+    const sparkle = document.createElement('span');
+    sparkle.className = 'cursor-spark';
+    sparkle.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    sparkle.style.left = event.clientX + 'px';
+    sparkle.style.top = event.clientY + 'px';
+    sparkle.style.setProperty('--drift-x', ((Math.random() - .5) * 34) + 'px');
+    sparkle.style.fontSize = (11 + Math.random() * 9) + 'px';
+    document.body.appendChild(sparkle);
+    sparkle.addEventListener('animationend', () => sparkle.remove(), { once: true });
+  }, { passive: true });
+})();
+
+/* Hide the intro once the page is ready; fallback prevents a stuck overlay. */
+(() => {
+  const loader = document.getElementById('vertexLoader');
+  if (!loader) return;
+  let hidden = false;
+  const hide = () => {
+    if (hidden) return;
+    hidden = true;
+    window.setTimeout(() => loader.classList.add('is-hidden'), 650);
+  };
+  if (document.readyState === 'complete') hide();
+  else window.addEventListener('load', hide, { once: true });
+  window.setTimeout(hide, 2400);
+})();
+</script>
+
 </body>
 </html>
