@@ -1639,6 +1639,47 @@ body {
   }
 
 </style>
+  <style>
+/* FIX: Featured script copy button on mobile */
+
+#featuredCard .btn-row {
+  display: flex !important;
+  width: 100% !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin-top: 18px;
+}
+
+#featuredCard #featuredCopyBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 58px !important;
+  flex: 1 1 100% !important;
+  position: relative !important;
+  z-index: 50 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  font-weight: 900 !important;
+}
+
+@media (max-width: 640px) {
+  #featuredCard .btn-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  #featuredCard #featuredCopyBtn {
+    width: 100% !important;
+    min-height: 60px !important;
+    font-size: 1rem !important;
+    padding: 16px !important;
+  }
+}
+</style>
 </head>
 <body>
   <div id="vertexLoader" role="status" aria-live="polite">
